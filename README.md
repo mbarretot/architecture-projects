@@ -10,9 +10,9 @@ Each project is first tested locally against cloud emulators (🐳 Floci on OrbS
 
 ## 🧭 Conventions
 
-- 🐍 **Code**: Python 3.12, hexagonal architecture (`domain` + `ports` + cloud `adapters`). The domain is identical in both clouds.
+- 🐍 **Code**: Python 3.12, hexagonal architecture (`domain` + `ports` + `api` + cloud `adapters`). Only adapters, entry points, bootstrap and infra differ per cloud; `./scripts/check_parity.sh` fails if the rest drifts.
 - 🧱 **IaC**: Terraform (OpenTofu compatible) under each project's `infra/`.
-- 🧪 **Tests**: `pytest` unit tests for the domain + an HTTP end-to-end script (`scripts/e2e.py`).
+- 🧪 **Tests**: `pytest` unit tests for the domain and API contract + an HTTP end-to-end script (`scripts/e2e.py`) and demo data (`scripts/seed_demo.py`), identical in both clouds.
 - 💸 **Cost first**: free tiers or serverless pay-per-use, a monthly budget alert, and a documented teardown.
 - 📐 **Diagrams**: source `.drawio` files live in [`docs/`](docs/).
 

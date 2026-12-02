@@ -1,3 +1,14 @@
+# 🛰️ Terrakube (self-hosted OpenTofu runs)
+
+Local [Terrakube](https://github.com/terrakube-io/terrakube) 2.28 used as the remote backend for the Azure lab: every `tofu plan`/`apply` runs in its executor and is visible step by step in the UI (https://terrakube.localhost, `admin@example.com` / `admin` from the bundled LDAP).
+
+Copied from upstream `docker-compose/` with two network aliases added in `docker-compose.yml` (`terrakube-minio`, `terrakube-redis`).
+
+> 🔐 `.env` is **not versioned**. Copy it from upstream before starting:
+> `curl -o .env https://raw.githubusercontent.com/terrakube-io/terrakube/main/docker-compose/.env`
+
+---
+
 # Terrakube Docker Compose
 
 This is the standalone full-stack Compose environment. For source development,

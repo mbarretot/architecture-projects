@@ -17,3 +17,6 @@ local.settings.json
 
 .terraform-floci/
 *_override.tf
+
+# Local-only tooling (Terrakube for personal IaC runs), not part of the showcase
+platform/

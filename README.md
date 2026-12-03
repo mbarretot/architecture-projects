@@ -8,13 +8,13 @@
 Hands-on labs that turn reference architectures into **working code and infrastructure**.
 Each use case is designed once, implemented on **Azure and AWS with the same domain logic**, tested locally against cloud emulators, and only then deployed to a real account with free or pay-per-use SKUs and a documented teardown.
 
-Every use case lives in its own repository. This one is the index, plus the shared platform they run on.
+Every use case lives in its own repository. This one is the index.
 
 ## 📚 Projects
 
 | # | Project | Clouds | Status |
 |---|---------|--------|--------|
-| 01 | [🏦 Pension Intake AI · intelligent request intake for pension funds](https://github.com/mbarretot/pension-intake-ai) | Azure · AWS | ✅ Azure deployed end to end · ✅ AWS end to end on Floci |
+| 01 | [🏦 Pension Intake AI · intelligent request intake for pension funds](https://github.com/mbarretot/pension-intake-ai) | Azure · AWS | ✅ Deployed end to end on Azure and AWS |
 
 ---
 
@@ -32,17 +32,11 @@ A pension fund receives citizen requests as documents. The system extracts the t
 
 ➡️ [Code, diagrams (GIF, PNG, drawio) and deploy guide](https://github.com/mbarretot/pension-intake-ai)
 
----
-
-## 🛰️ Shared platform
-
-[`platform/terrakube/`](platform/terrakube/) runs a self-hosted Terrakube on Docker Compose (OrbStack). Every project keeps its OpenTofu state and runs there, so each plan and apply can be inspected step by step at `https://terrakube.localhost`.
-
 ## 🧭 Conventions
 
 - 🐍 **Code**: Python 3.12, hexagonal architecture. Only adapters, entry points, bootstrap and infra differ per cloud.
-- 🧱 **IaC**: OpenTofu (Terraform compatible), one Terrakube workspace per project and cloud.
+- 🧱 **IaC**: OpenTofu (Terraform compatible), with one-command deploy and teardown per cloud.
 - 🧪 **Tests**: `pytest` for the domain and API contract, plus an HTTP end-to-end script, identical in both clouds.
 - 🐳 **Local first**: Floci emulators for AWS (`:4566`) and Azure (`:4577`) before any real deploy.
 - 💸 **Cost first**: free tiers or serverless pay-per-use, a monthly budget alert, and a documented teardown.
-- 🔐 **No secrets in git**: credentials live in the cloud (Managed Identity, Key Vault, IAM) or in Terrakube sensitive variables.
+- 🔐 **No secrets in git**: credentials live in the cloud (Managed Identity, Key Vault, IAM) or in local, gitignored variable files.

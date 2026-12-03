@@ -30,7 +30,7 @@ A pension fund receives citizen requests as documents. The system extracts the t
 - **AWS**: API Gateway · Lambda · Textract · Bedrock (Claude, Titan) · Guardrails · S3 Vectors · DynamoDB
 - **Built twice, end to end**: pick the Azure or the AWS implementation; both share one hexagonal Python core.
 
-➡️ [Code, diagrams (GIF, PNG, drawio) and deploy guide](https://github.com/mbarretot/pension-intake-ai)
+➡️ [Code, architecture diagrams and deploy guide](https://github.com/mbarretot/pension-intake-ai)
 
 ## 🧭 Conventions
 

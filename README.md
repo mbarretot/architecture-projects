@@ -14,23 +14,23 @@ Every use case lives in its own repository. This one is the index, plus the shar
 
 | # | Project | Clouds | Status |
 |---|---------|--------|--------|
-| 01 | [🤖 Trámites IA · AI-assisted request processing](https://github.com/mbarretot/tramites-ia) | Azure · AWS | ✅ Azure deployed end to end · ✅ AWS end to end on Floci |
+| 01 | [🏦 Pension Intake AI · intelligent request intake for pension funds](https://github.com/mbarretot/pension-intake-ai) | Azure · AWS | ✅ Azure deployed end to end · ✅ AWS end to end on Floci |
 
 ---
 
-## 🤖 01 · Trámites IA
+## 🏦 01 · Pension Intake AI
 
 A pension fund receives citizen requests as documents. The system extracts the text, classifies and summarizes it with an LLM, screens it for harmful content, makes it searchable by meaning, and routes it to a human analyst whose decision closes the request and notifies the applicant.
 
 | Azure | AWS |
 |-------|-----|
-| [![Azure logical architecture](https://raw.githubusercontent.com/mbarretot/tramites-ia/main/docs/P1_Arquitectura_Logica_Azure.gif)](https://github.com/mbarretot/tramites-ia#%EF%B8%8F-architecture-diagrams) | [![AWS logical architecture](https://raw.githubusercontent.com/mbarretot/tramites-ia/main/docs/P1_Arquitectura_Logica_AWS.gif)](https://github.com/mbarretot/tramites-ia#%EF%B8%8F-architecture-diagrams) |
+| [![Azure logical architecture](https://raw.githubusercontent.com/mbarretot/pension-intake-ai/main/docs/P1_Arquitectura_Logica_Azure.gif)](https://github.com/mbarretot/pension-intake-ai#%EF%B8%8F-choose-your-cloud) | [![AWS logical architecture](https://raw.githubusercontent.com/mbarretot/pension-intake-ai/main/docs/P1_Arquitectura_Logica_AWS.gif)](https://github.com/mbarretot/pension-intake-ai#%EF%B8%8F-choose-your-cloud) |
 
 - **Azure**: API Management · Functions Flex · Document Intelligence · Azure OpenAI · Content Safety · AI Search · Cosmos DB
 - **AWS**: API Gateway · Lambda · Textract · Bedrock (Claude, Titan) · Guardrails · S3 Vectors · DynamoDB
-- **One domain, two clouds**: a hexagonal Python core; only adapters and IaC differ.
+- **Built twice, end to end**: pick the Azure or the AWS implementation; both share one hexagonal Python core.
 
-➡️ [Code, diagrams (GIF, PNG, drawio) and deploy guide](https://github.com/mbarretot/tramites-ia)
+➡️ [Code, diagrams (GIF, PNG, drawio) and deploy guide](https://github.com/mbarretot/pension-intake-ai)
 
 ---
 

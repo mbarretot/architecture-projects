@@ -14,7 +14,7 @@ Every use case lives in its own repository. This one is the index.
 
 | # | Project | Clouds | Status |
 |---|---------|--------|--------|
-| 01 | [🏦 Pension Intake AI · intelligent request intake for pension funds](https://github.com/mbarretot/pension-intake-ai) | Azure · AWS | ✅ Deployed end to end on Azure and AWS |
+| 01 | [🏦 Pension Intake AI · intelligent request intake for pension funds](https://github.com/mbarretot/pension-intake-ai) | Azure · AWS | ✅ Built |
 | 02 | [🤖 AWS Ops Copilot · multi-agent assistant for SRE and FinOps](https://github.com/mbarretot/aws-ops-copilot) | AWS | ✅ Built |
 
 ---

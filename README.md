@@ -15,6 +15,7 @@ Every use case lives in its own repository. This one is the index.
 | # | Project | Clouds | Status |
 |---|---------|--------|--------|
 | 01 | [🏦 Pension Intake AI · intelligent request intake for pension funds](https://github.com/mbarretot/pension-intake-ai) | Azure · AWS | ✅ Deployed end to end on Azure and AWS |
+| 02 | [🤖 AWS Ops Copilot · multi-agent assistant for SRE and FinOps](https://github.com/mbarretot/aws-ops-copilot) | AWS | ✅ Built |
 
 ---
 
@@ -32,10 +33,22 @@ A pension fund receives citizen requests as documents. The system extracts the t
 
 ➡️ [Code, architecture diagrams and deploy guide](https://github.com/mbarretot/pension-intake-ai)
 
+## 🤖 02 · AWS Ops Copilot
+
+Ask "why did the bill go up?" or look up a runbook, and get an answer with citations. An orchestrator delegates to specialist agents (Costs and Runbooks) that call read-only tools exposed as MCP behind an AgentCore Gateway. It has no write tool by design.
+
+[![AWS Ops Copilot logical architecture](https://raw.githubusercontent.com/mbarretot/aws-ops-copilot/main/docs/AWS_Ops_Copilot_Arquitectura_Logica.gif)](https://github.com/mbarretot/aws-ops-copilot)
+
+- **AWS**: Bedrock AgentCore (Runtime, Gateway) · Strands Agents · Lambda · Bedrock Knowledge Bases · S3 Vectors · KMS · IAM
+- **Secure by default**: Gateway with `AWS_IAM`, SigV4-signed requests, least-privilege roles.
+- **Infrastructure as code**: Terraform with its own test suite, plus five ADRs and a cost estimate.
+
+➡️ [Code, architecture diagrams and decisions](https://github.com/mbarretot/aws-ops-copilot)
+
 ## 🧭 Conventions
 
 - 🐍 **Code**: Python 3.12, hexagonal architecture. Only adapters, entry points, bootstrap and infra differ per cloud.
-- 🧱 **IaC**: OpenTofu (Terraform compatible), with one-command deploy and teardown per cloud.
+- 🧱 **IaC**: OpenTofu or Terraform, with one-command deploy and teardown per cloud.
 - 🧪 **Tests**: `pytest` for the domain and API contract, plus an HTTP end-to-end script, identical in both clouds.
 - 🐳 **Local first**: Floci emulators for AWS (`:4566`) and Azure (`:4577`) before any real deploy.
 - 💸 **Cost first**: free tiers or serverless pay-per-use, a monthly budget alert, and a documented teardown.
